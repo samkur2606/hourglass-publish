@@ -1,11 +1,12 @@
 {
-  "name": "Hourglass",
-  "short_name": "Hourglass",
+  "id": "/hourglass-publish/test/",
+  "name": "Hourglass Test",
+  "short_name": "Hourglass Test",
   "name_localized": {
-    "de": "Sandur"
+    "de": "Sandur Test"
   },
   "short_name_localized": {
-    "de": "Sandur"
+    "de": "Sandur Test"
   },
   "description": "An offline hourglass timer with flowing sand and custom sessions.",
   "lang": "en",
