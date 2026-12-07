@@ -1,13 +1,19 @@
 {
   "name": "Hourglass",
-  "short_name": "Sandur",
-  "description": "A lightweight, installable hourglass timer PWA.",
+  "short_name": "Hourglass",
+  "name_localized": {
+    "de": "Sandur"
+  },
+  "short_name_localized": {
+    "de": "Sandur"
+  },
+  "description": "An offline hourglass timer with flowing sand and custom sessions.",
   "lang": "en",
   "start_url": "/hourglass-publish/test/",
   "scope": "/hourglass-publish/test/",
   "display": "standalone",
-  "theme_color": "#f4ead8",
-  "background_color": "#f4ead8",
+  "theme_color": "#f8f6f0",
+  "background_color": "#f8f6f0",
   "icons": [
     {
       "src": "/hourglass-publish/test/icon.svg",
