@@ -2,12 +2,6 @@
   "id": "/hourglass-publish/",
   "name": "Hourglass",
   "short_name": "Hourglass",
-  "name_localized": {
-    "de": "Sandur"
-  },
-  "short_name_localized": {
-    "de": "Sandur"
-  },
   "description": "An offline hourglass timer with flowing sand and custom sessions.",
   "lang": "en",
   "start_url": "/hourglass-publish/",
