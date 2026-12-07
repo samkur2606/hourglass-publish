@@ -3,14 +3,14 @@
   "short_name": "Sandur",
   "description": "A lightweight, installable hourglass timer PWA.",
   "lang": "en",
-  "start_url": "/hourglass-publish/",
-  "scope": "/hourglass-publish/",
+  "start_url": "/hourglass-publish/test/",
+  "scope": "/hourglass-publish/test/",
   "display": "standalone",
   "theme_color": "#f4ead8",
   "background_color": "#f4ead8",
   "icons": [
     {
-      "src": "/hourglass-publish/icon.svg",
+      "src": "/hourglass-publish/test/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
