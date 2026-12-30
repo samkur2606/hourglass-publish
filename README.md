@@ -1,33 +1,22 @@
 # Hourglass — Public Deployment
 
-This public repository hosts approved, built assets for the Hourglass PWA through GitHub Pages. It is a deployment target, not a development repository.
-
-## Repository relationship
-
-- Private source: [`samkur2606/hourglass-app`](https://github.com/samkur2606/hourglass-app)
-- Public deployment: this repository
-
-The private source repository remains the single source of truth. Future publishing will be performed by an automated GitHub Actions workflow in `hourglass-app` using an explicitly scoped credential and an allowlist of built assets.
+This public repository hosts approved, built Hourglass PWA assets through GitHub Pages. Application development takes place in the private [hourglass-app](https://github.com/samkur2606/hourglass-app) repository, the single source of truth.
 
 ## Environments
 
-- Production: [https://samkur2606.github.io/hourglass-publish/](https://samkur2606.github.io/hourglass-publish/)
-- Test: [https://samkur2606.github.io/hourglass-publish/test/](https://samkur2606.github.io/hourglass-publish/test/)
+- [Production](https://samkur2606.github.io/hourglass-publish/) serves approved builds from the source repository's `main` branch.
+- [Test](https://samkur2606.github.io/hourglass-publish/test/) serves feature builds.
 
-Production will contain the approved build from `hourglass-app/main`. Test will contain the active feature build. When no active feature pull request exists, the future workflow should synchronize Test with the verified Production build.
-
-This repository currently contains no application build. Until the first approved deployment, the Pages URLs may show an empty or documentation-only repository response; no placeholder application has been added.
-
-## GitHub Pages
-
-Pages is configured to deploy from the `main` branch and the repository root (`/`). The root is reserved for Production assets. The `/test/` directory is reserved for a future Test build.
+GitHub Pages serves the `main` branch of this repository from its root. Production assets occupy the root and Test assets occupy `/test/`. Each environment has its own manifest, entry point and service worker cache. Test and Production are published independently; automatic synchronization is not currently provided.
 
 ## Publishing and verification
 
-The future workflow will build and validate the private source, stage only explicitly approved static assets, publish Production or Test, and verify the live response including the expected build version and source commit. Production and Test synchronization must report conflicts or failed checks rather than bypassing them.
+Authorized GitHub Actions workflows in the source repository install dependencies, validate the application, build it, stage only allowlisted static assets and publish to the corresponding environment. They check source freshness before publishing and verify the live build and source commit afterward. Test builds also expose a release version with the workflow run number.
 
-## Security restrictions
+Do not edit built application assets manually. A failed validation or publishing check must be investigated in the source repository.
 
-This repository is public. Never publish private source, environment files, secrets, GitHub tokens, private catalogs, test data, source maps containing private source, or development-only configuration. GitHub Pages is static hosting; it is not a private backend or security boundary.
+## Security
 
-See [`AGENTS.md`](AGENTS.md) for the repository-specific publishing rules.
+Never publish private source, source maps, credentials, environment files, private data, test fixtures or development-only configuration. GitHub Pages is static public hosting, not a private backend or security boundary.
+
+See [AGENTS.md](AGENTS.md) for repository rules.
